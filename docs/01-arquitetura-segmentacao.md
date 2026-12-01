@@ -240,7 +240,8 @@ Não houve OOM e não foi preciso cair para `medium`. Carga do modelo: 4,9s.
 ## Resultado do passo 2 — 24/08/2026
 
 Implementado em `scripts/audio.sh`. Números completos e decisões de implementação
-em `CLAUDE.md`, seção "Tratamento de áudio por classe". Resumo:
+em [10-audio-por-classe.md](10-audio-por-classe.md) (era a seção "Tratamento de
+áudio por classe" do `CLAUDE.md`). Resumo:
 
 - A tabela de compromissos ruins deste documento previa três problemas do
   tratamento uniforme: compressão que "achata o violão", loudness que faz o
@@ -316,3 +317,63 @@ medições anteriores. A aula de harmonia que diz "ouve esse acorde" → toca 8s
 
 Segue valendo: **n=1**, uma fronteira medível, caso favorável extremo. Os quatro
 números desta série vêm do mesmo arquivo.
+
+---
+
+> O resumo abaixo vivia no `CLAUDE.md` e foi movido para cá em 01/12/2026,
+> sem alteração de texto além das referências cruzadas. Parte dele repete o
+> que está acima, em forma mais curta; fica como estava para nada se perder.
+
+## Segmentação fala/música (Fase 1 — passo 2 feito)
+
+A transcrição particiona o vídeo em duas classes: onde há texto é FALA, onde
+não há é MÚSICA. Cada classe recebe cadeia de processamento própria, e os
+segmentos são reunidos ao final.
+
+Supera a regra defensiva anterior ("a transcrição diz onde não cortar").
+
+**Passo 1 — medir a zona cinzenta.** `scripts/segmenta.py`. Medido quatro vezes
+no mesmo episódio (`video_0`, 189,6s):
+
+| Transcrição de | Modelo | Regra de fusão | Zona cinzenta | Ambiguidade |
+|---|---|---|---|---|
+| `_norm` (loudnorm) | `small` | não | 3,0% | 4,46s |
+| `_norm` (loudnorm) | `large-v3` | não | 3,2% | 5,00s |
+| áudio cru | `large-v3` | não | 7,2% | 5,77s |
+| **áudio cru** | **`large-v3`** | **sim** | **1,7%** | **1,99s** |
+| áudio cru + `--word-timestamps` | `large-v3` | sim | 2,1% | 2,19s |
+
+Duas lições. **Trocar de modelo não ajuda**: o `large-v3` piorou a fronteira em
+relação ao `small`. **O que ajuda é não normalizar antes de transcrever** — o
+`loudnorm` dinâmico empurrava o VAD a cortar a fala 3s cedo demais.
+
+A última linha é de 30/08/2026 e piora de propósito. Com `--word-timestamps`
+o Whisper aperta as fronteiras do segmento contra as palavras — a fala passa
+a começar em 1,790s em vez de 1,170s e a terminar em 37,410s em vez de
+37,610s. O trecho de música que sobra no começo é curto demais e cai na zona
+cinzenta, daí os 0,4 pontos a mais. Continua muito abaixo do critério de 10%,
+e as fronteiras novas são as corretas: são as que o alinhamento por palavra
+mediu. **O `segmentos.txt` de um episódio tem que ser gerado da mesma
+transcrição que gerou a legenda**, senão os dois discordam por ~200 ms.
+
+A "regra de desempate simples" que este documento previu virou código: fundir
+regiões de fala separadas por menos de 2s. Sem ela o áudio cru fica pior (7,2%),
+porque o Whisper abre um buraco de 1s no meio de uma fala corrida e isso cria
+duas fronteiras falsas.
+
+O custo é **por fronteira, não por minuto**. A regra derivada, com os números
+novos: a segmentação só por transcrição se sustenta enquanto a alternância
+fala/música for **mais espaçada que ~20s** (era ~50s). Este episódio tem **uma
+única fronteira medível** e é o caso favorável extremo. n=1 — a medição autoriza
+o passo 2, não a generalização.
+
+**Passo 2 — cadeias de áudio por classe.** `scripts/audio.sh`, feito e medido
+(ver "Tratamento de áudio por classe" em [10](10-audio-por-classe.md)).
+
+**Passos 3 e 4** (corte só na fala; crop vertical e overlay por classe) seguem
+sem medição. Antes deles: medir 2–3 episódios com alternância real, e adotar
+`word_timestamps` + os intervalos do Silero VAD, que já roda e é descartado.
+Detalhes no início deste documento.
+
+**Pré-requisito:** todo segmento precisa terminar em 1920x1080, 60 fps CFR,
+48 kHz, yuv420p. Divergência quebra o concat.

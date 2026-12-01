@@ -207,8 +207,8 @@ def main():
     ap.add_argument("--prefixo", required=True)
     ap.add_argument("--largura", type=int, default=None,
                     help="largura do vídeo em px; escala os tokens. "
-                         "Omitido, usa a do formato (1080). Ver 'Resolução "
-                         "de entrega' no CLAUDE.md")
+                         "Omitido, usa a do formato (1080). Ver "
+                         "docs/15-resolucao-de-entrega.md")
     ap.add_argument("--abertura-ate", type=float, default=None,
                     metavar="SEG",
                     help="segura a cartela de abertura até este instante "

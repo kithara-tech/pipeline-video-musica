@@ -64,7 +64,7 @@ def tokens(largura: int | None = None, fmt: str = "9x16") -> dict:
     antigo recebe, e por isso nada muda para quem não pede escala.
 
     Com `largura`, todas as medidas em pixel são multiplicadas por
-    largura/largura_do_formato. Ver "Resolução de entrega" no CLAUDE.md.
+    largura/largura_do_formato. Ver docs/15-resolucao-de-entrega.md.
     """
     with (RAIZ / "marca" / "tokens.toml").open("rb") as f:
         t = tomllib.load(f)
