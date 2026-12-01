@@ -89,10 +89,10 @@
       6,571s, geral até 14,466s, destaque 27,237→32,299s, volta em 42,237s,
       cartela de abertura segurada até 9,706s. A versão 1080p que subiu antes
       foi excluída do canal. Capa: frame de 37,07s pelo `marca.py`.
-- [~] **O sobrenome do Rafael é Rafael Alves** — veio da descrição que o
-      Pablo escreveu no Studio, e o `FICHA` do `cartelas_improviso.py` já foi
-      corrigido. **O vídeo publicado ainda tem "Rafael" seco na cartela de
-      créditos**: corrigir exige regerar as cartelas e subir de novo, o que
+- [~] **O nome completo do baterista** veio da descrição que o Pablo
+      escreveu no Studio, e o `FICHA` do `cartelas_improviso.py` já foi
+      corrigido. **O vídeo publicado ainda tem só o primeiro nome na cartela
+      de créditos**: corrigir exige regerar as cartelas e subir de novo, o que
       vale juntar com a linha do handle (abaixo).
 - [ ] **A cartela de créditos ainda traz `@PabloCarvalho-q1o`.** O
       `marca/tokens.toml` registra a decisão de 06/09/2026 de trocar essa

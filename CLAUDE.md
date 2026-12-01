@@ -201,7 +201,7 @@ em [17](docs/17-pendencias.md).
 - [~] **Import video-use, item 4 / safe area** — resolvido por decisão; reabrir só se uma legenda aparecer coberta.
 - [ ] **Migrar o `capa_arte.py` para os tokens.**
 - [~] **Cadeias do `audio.sh`** — denoise saiu (06/09); falta medir o compressor em FALA.
-- [~] **Sobrenome do Rafael** corrigido no `FICHA`, mas o vídeo publicado tem "Rafael" seco.
+- [~] **Nome completo do baterista** corrigido no `FICHA`, mas o vídeo publicado ainda tem só o primeiro nome.
 - [ ] **Cartela de créditos ainda traz o handle**, não o `assinatura` dos tokens. Juntar com o sobrenome.
 - [~] **Tempos dos três atos** do `improviso_4` — decididos, encaixados na grade, n=1.
 - [ ] **`--uniforme` não alcança o teto de true peak** quando o master chega clipando.
