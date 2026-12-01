@@ -6,7 +6,7 @@
 # violao_dsp.py nem youtube.py. Faltavam Pillow, librosa, scipy, soundfile,
 # pedalboard e os clientes google-api.
 anyio==4.14.2
-av==18.1.0
+av==18.1.1
 certifi==2026.7.22
 cffi==2.1.1
 charset-normalizer==3.5.1
