@@ -304,3 +304,118 @@ para o mesmo lugar.
       para thumbnail e post. Uma cor de destaque precisa ser escolhida antes
       dos templates, e escolhida contra os frames reais, que são dominados por
       parede clara e violão sunburst.
+
+---
+
+> O resumo abaixo vivia no `CLAUDE.md` e foi movido para cá em 01/12/2026,
+> sem alteração de texto além das referências cruzadas. Parte dele repete o
+> que está acima, em forma mais curta; fica como estava para nada se perder.
+
+## Identidade visual — medida em 30/08/2026
+
+**`marca/tokens.toml` é a fonte da verdade do visual, e `scripts/marca.py` é
+quem desenha.** Episódio novo sai por ali. (O `capa_arte.py` foi solução pontual
+das primeiras publicações e migra para os tokens quando for reusado.)
+
+**A paleta é terracota/salmão, extraída do material escrito do autor**
+(`~/Documents/proj-harmonia`), e a tipografia da marca é Bitstream Charter.
+Uma primeira proposta em turquesa foi descartada: o argumento que a sustentava
+— "o acento precisa contrastar com o material, que é 96% quente" — não
+sobreviveu à medição seguinte, que estabeleceu que **o acento nunca vai sobre a
+foto**. Detalhes e a lição sobre métrica que mente no início deste documento.
+
+A aparência do canal vive em `marca/tokens.toml` e é **lida pelos scripts**,
+não consultada por uma pessoa. Um manual de marca é lido duas vezes e
+esquecido; o que sobrevive a 47 episódios é o valor que o script aplica
+sozinho. O porquê de cada número está no início deste documento.
+
+O `legenda.py` ganhou `--formato`, e há dois: `16x9` (YouTube longo) e `9x16`
+(Shorts e Reels). O `.srt` continua único — é texto e tempo, sobe separado. O
+`.ass` carrega a apresentação, então sai um por formato: `<base>.16x9.ass` e
+`<base>.9x16.ass`. Sem o sufixo, gerar o vertical apagava o horizontal em
+silêncio.
+
+**A métrica da fonte foi medida, não estimada.** Renderizando com o próprio
+libass em seis tamanhos, a largura de uma linha em Inter Bold é exatamente
+linear: `n_caracteres × 0,4119 × tamanho`, com a caixa a `0,8148 × tamanho`.
+É isso que permite dimensionar um formato novo por cálculo. Se a fonte mudar,
+remedir.
+
+**O vertical não é o horizontal reescalado.** O critério é caracteres por
+linha — 29 contra 42 —, porque linha curta lê melhor em tela pequena e em
+movimento. Daí fonte 78, margem lateral 60 e até 3 linhas.
+
+### O que só apareceu medindo: metade das linhas saía da tela
+
+O `.ass` usa `WrapStyle: 2`, que desliga a quebra automática do libass: a linha
+que sai do Python é a que vai para a tela, inteira. E o `quebra_linhas` tratava
+os 42 caracteres do 16:9 como se fossem universais. No vertical, com fonte 78,
+**10 das 16 linhas do `ep00` e 17 das 32 do `improviso_2` saíam da tela** — a
+pior com 646 px para fora, texto que não existia para quem assistisse, sem uma
+única mensagem de erro.
+
+A correção separou dois números que estavam confundidos num só:
+
+- **o teto de 84 caracteres por cue é norma de leitura** e define os tempos.
+  Continua no `legenda.py`, igual nos dois formatos, porque texto e tempo não
+  podem divergir entre o longo e o corte vertical tirado dele — é isso que
+  torna o corte barato;
+- **onde a linha quebra é apresentação** e foi para os tokens.
+
+  > **Revisto em 05/09/2026, e a separação sobreviveu — mudou onde ela passa.**
+  > O ritmo do cue virou token de formato (`chars_por_cue`, `dur_minima`): o
+  > vertical fecha em 40 caracteres, o horizontal segue nos 84. O que protegia
+  > o corte barato não era os dois formatos terem os mesmos cues — era o
+  > **`.srt`** não depender de formato nenhum, e ele agora sai sempre da norma.
+  > Ver "Ritmo da legenda por formato" em [11](11-legendas.md).
+
+Verificado depois: o `.ass` de 16:9 saiu byte a byte igual ao de antes da
+mudança, e os cues dos dois formatos são idênticos por diff.
+
+### O contorno é o que sustenta a legenda, e agora tem número
+
+`scripts/valida-legenda.py` renderiza cada cue com e sem a legenda, usa os
+pixels que mudaram como máscara e mede contraste WCAG contra o que havia por
+baixo. No `ep00`:
+
+| | pior contraste sem contorno | pixels abaixo de 4,5:1 | com contorno |
+|---|---|---|---|
+| 16:9 | 1,2:1 | 7,6% | 11,5:1 |
+| 9:16 | 1,6:1 | 12,0% | 11,5:1 |
+
+Sem o contorno, 7,6% do texto no horizontal e 12,0% no vertical ficariam
+ilegíveis, e o pior caso é branco sobre parede branca estourada. Com ele, o
+texto passa a ser julgado contra o próprio contorno e o fundo deixa de
+importar. Quem quiser afinar o contorno por estética tem aqui o número a
+vigiar.
+
+### Cartela sobre imagem precisa de scrim, e isso é medição — 05/09/2026
+
+O que vale para a legenda vale mais ainda para a cartela, que é texto parado
+sobre um frame inteiro. Medido nas cartelas do cover do `improviso_3`, banda
+por banda: **não existe faixa horizontal onde branco puro alcance 4,5:1** — o
+p95 de luminância vai de 0,33 a 0,84 nas doze bandas, ou seja 1,2:1 a 2,7:1 em
+qualquer lugar do quadro. Sem scrim, o texto dos créditos mede **1,0:1**:
+branco sobre branco, invisível, sem um único aviso.
+
+Com `scrim_forca = 0,72`: abertura 9,3–10,6:1, créditos 6,5:1, **0,0% de pixel
+abaixo do limiar**, medido no arquivo já encodado. **Procurar a faixa boa do
+frame não é alternativa** — aqui não há faixa boa, e é isso que torna o scrim
+regra e não gosto. É a mesma conclusão que a capa já tinha registrado: o que
+falta é escurecer o fundo, não clarear a letra.
+
+**Ancorar pela caixa de tinta, não pela soma das alturas de linha.** A primeira
+versão da cartela terminava 4 px dentro da safe area — o descendente do `y` mais
+o contorno, que altura de linha nenhuma prevê. Quatro pixels somem atrás dos
+botões do Reels sem nada acusar. Desenhar, medir com `getbbox` e só então
+posicionar.
+
+### Duas armadilhas silenciosas de ffmpeg
+
+**`-ss` antes de `-i` rebaseia os timestamps para zero**, e o filtro `ass`
+passa a procurar a legenda na hora errada — o frame sai limpo e a medição
+inteira vira fundo contra fundo, sem acusar nada. Use `-copyts`.
+
+**`%` solto no `drawtext` descarta o rótulo inteiro** com um warning `Stray %`.
+O texto precisa chegar ao filtro como `\%`, depois de o bash e o parser do
+filtergraph comerem uma barra cada um.

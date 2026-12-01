@@ -117,7 +117,7 @@ geometria_resumo
 # proporção por construção: metade da largura, e a altura que fecha 9:8.
 # Assim o `scale` seguinte é redução pura — nunca esticão. (Foi exatamente o
 # esticão silencioso que derrubou o vertical em 05/09; ver "Orientação do
-# master" no CLAUDE.md.)
+# master" em docs/14-orientacao-e-vertical.md.)
 MEIA=$(( GEO_W / 2 ))
 ALT=$(( MEIA * 8 / 9 )); ALT=$(( ALT - ALT % 2 ))
 (( ALT <= GEO_H )) || { echo "o master não tem altura para dois painéis 9:8" >&2; exit 1; }
@@ -135,8 +135,8 @@ if (( TROCA )); then X_TOPO=$MEIA; X_BASE=0; else X_TOPO=0; X_BASE=$MEIA; fi
 # O 1080x1920 era literal em dez lugares deste script e não era decisão: era
 # o número que estava aqui quando ele nasceu. Num master 8K isso descartava
 # 94% dos pixels e 4,4x do bitrate — e o modo de falha era mudo, porque o
-# encode sai com código 0 e o arquivo toca. Ver "Resolução de entrega" no
-# CLAUDE.md.
+# encode sai com código 0 e o arquivo toca. Ver "Resolução de entrega" em
+# docs/15-resolucao-de-entrega.md.
 #
 # A regra é uma só: SUBIR ATÉ ONDE TODA ETAPA AINDA FOR REDUÇÃO. Quem manda
 # é a etapa mais apertada, e ela não é a mesma em todo episódio:

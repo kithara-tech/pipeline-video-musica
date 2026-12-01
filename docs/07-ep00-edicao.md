@@ -23,7 +23,7 @@ Estado: **áudio pronto**, edição de imagem proposta e não executada.
 A última linha é o único desvio, e é do **rider**, não do reverb — ver abaixo.
 
 O `_audio.mp4` de 24/08 foi preservado como `ep00_audio.v1.mp4`: é a versão
-medida na tabela "Tratamento de áudio por classe" do `CLAUDE.md`.
+medida na tabela "Tratamento de áudio por classe" de [10](10-audio-por-classe.md).
 
 ### Como reproduzir
 
@@ -284,8 +284,8 @@ fundo da janela está em 219 com **até metade dos pixels clipados**.
 Duas consequências práticas. Primeira: levantar as sombras não é estética, é
 correção, e **não há highlight a perder** — a janela já está irrecuperável, então
 comprimir os altos não custa informação que exista. Segunda: é essa janela que
-produz os **7,6% de pixels de legenda abaixo de 4,5:1** que o `CLAUDE.md`
-registra para o ep00, com o pior caso "branco sobre parede branca estourada".
+produz os **7,6% de pixels de legenda abaixo de 4,5:1** que o
+[04](04-identidade.md) registra para o ep00, com o pior caso "branco sobre parede branca estourada".
 São o mesmo fenômeno visto por dois instrumentos.
 
 O ganho de sombra levanta ruído junto, e isso **não foi medido**. Medir antes de

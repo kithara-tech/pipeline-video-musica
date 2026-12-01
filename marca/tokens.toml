@@ -128,8 +128,8 @@ margem_lateral = 140
 margem_inferior = 90
 chars_por_linha = 42
 linhas_max = 2
-# Validado na tela sobre fundo claro e escuro em 30/08/2026 (ver CLAUDE.md,
-# "Legendas"). A área útil de 1640px comporta 73 caracteres na fonte 54, e a
+# Validado na tela sobre fundo claro e escuro em 30/08/2026 (ver
+# docs/11-legendas.md). A área útil de 1640px comporta 73 caracteres na fonte 54, e a
 # linha mais longa do ep00 usa 56% dela: aqui o limite de 42 caracteres é
 # norma de leitura, não falta de espaço.
 
@@ -302,7 +302,7 @@ altura_funcao = 40
 # pessoas em 9:16 recortando duas metades e as empilhando. Medido em
 # 05/09/2026: nenhum corte 9:16 cabe as duas, e a banda com fundo borrado
 # deixa a imagem útil em 32% da altura. Ver "Vertical a partir de master
-# horizontal" no CLAUDE.md.
+# horizontal" em docs/14-orientacao-e-vertical.md.
 # ---------------------------------------------------------------------------
 
 [empilhado]

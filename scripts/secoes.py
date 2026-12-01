@@ -33,7 +33,7 @@ O que ele mede:
      para o segundo melhor par.
 
 Toda pontuacao sai acompanhada da separacao para o segundo candidato. O
-CLAUDE.md registra o caso do oficina-g3, em que a correlacao mentiu com
+docs/03-sincronismo-multipista.md registra o caso do oficina-g3, em que a correlacao mentiu com
 confianca alta em todas as 23 janelas porque musica casa consigo mesma a cada
 compasso. Pico alto nao e prova; separacao e. Sem separacao, o script escreve
 INCONCLUSIVO — que neste projeto e resultado, nao falha.
@@ -699,7 +699,7 @@ if len(pk_diag) >= 2:
     s = pk_diag[0][0] - pk_diag[1][0]
     P(f"  separacao 1o-2o: {s:+.3f}  "
       + ("-> periodo global INCONCLUSIVO: musica repetitiva casa consigo "
-         "mesma em varios lags (ver oficina-g3 no CLAUDE.md)"
+         "mesma em varios lags (ver oficina-g3 em docs/03)"
          if s < 0.03 else "-> candidato destacado"))
 
 # ---------------------------------------------------------------------------

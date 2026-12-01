@@ -149,3 +149,34 @@ ffmpeg.
 O import está encerrado quando cada item da fila estiver ou migrado para
 `scripts/` com medição registrada, ou recusado com motivo escrito. Aí este
 documento vira registro histórico e a pasta `importado/` some.
+
+---
+
+> O resumo abaixo vivia no `CLAUDE.md` e foi movido para cá em 01/12/2026,
+> sem alteração de texto além das referências cruzadas. Parte dele repete o
+> que está acima, em forma mais curta; fica como estava para nada se perder.
+
+## Import do browser-use/video-use — em validação
+
+Desde 30/08/2026 há uma importação parcial e sob teste do
+[browser-use/video-use](https://github.com/browser-use/video-use) (MIT), que
+chegou à mesma tese central deste projeto por conta própria. **Nada de
+`importado/` faz parte do fluxo do `CLAUDE.md`.** O registro completo — o que entrou,
+a fila, o que foi recusado e por quê — está no início deste documento.
+
+Duas regras enquanto o import estiver aberto:
+
+- **`importado/` não é chamado por `scripts/`.** Um item só migra quando o
+  critério de validação dele estiver cumprido e medido no documento.
+- **O `SKILL.md` deles não é registrado como skill.** As 12 regras duras
+  dele conflitam com o `CLAUDE.md` (exige ASR da ElevenLabs, manda cortar em
+  silêncios ≥400 ms, impõe outra estrutura de diretórios). As ideias boas
+  entram como texto no documento, não como skill carregada em contexto.
+
+Primeiro item portado: `importado/video-use/timeline.py`, que condensa um
+intervalo do vídeo numa PNG (frames + forma de onda + palavras + classes).
+Ele já rendeu um achado: os **quatro** gaps de silêncio ≥0,4s da região de
+fala do `ep00` estão todos musicalmente ocupados (−5,9 a −15,8 dB relativos
+ao pico). A heurística de corte por silêncio do video-use teria gerado 4
+candidatos, todos errados — n=4, 100% de falso positivo. É a confirmação
+mais direta que temos da remoção do auto-editor.

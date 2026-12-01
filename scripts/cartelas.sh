@@ -121,7 +121,7 @@ CRED="$PREFIXO.creditos.png"
 #
 # Uma entrada por cartela, e nenhuma entrada reusada em dois ramos: é o
 # padrão que enfileira frames decodificados até estourar a memória (ver
-# "O corte que derrubava a IDE" no CLAUDE.md).
+# "O corte que derrubava a IDE" em docs/12-oom-ffmpeg.md).
 #
 # `enable=` faz o overlay compor só na janela da cartela; fora dela o quadro
 # passa direto. O `fade ... :alpha=1` é multiplicativo sobre o alfa que já
