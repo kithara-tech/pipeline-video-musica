@@ -1,0 +1,43 @@
+# CI barata: só o que roda sem GPU, sem mídia e sem as dependências pesadas.
+#
+# O requirements.txt traz faster-whisper e as libs CUDA — gigabytes para
+# conferir coisas que não importam nenhuma delas. O que roda aqui usa só a
+# biblioteca padrão:
+#
+# - testa-projeto.sh: os dois espelhos da regra de projeto (lib.sh e
+#   projeto.py) têm de concordar. Sem .venv, o teste cai no python3.
+# - py_compile e bash -n: erro de sintaxe não chega ao main.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checagens:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # A mesma versão do venv da máquina (3.12.3, Ubuntu 24.04).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sintaxe Python
+        run: python -m py_compile scripts/*.py
+
+      - name: Sintaxe shell
+        run: |
+          falhas=0
+          for f in scripts/*.sh; do
+            bash -n "$f" || { echo "::error file=$f::bash -n falhou"; falhas=1; }
+          done
+          exit $falhas
+
+      - name: Espelhos da regra de projeto
+        run: ./scripts/testa-projeto.sh
