@@ -1,7 +1,14 @@
-# Refinaria musical — pipeline de vídeo
+# Pipeline de vídeo de música
 
-Produção de vídeo de violão para YouTube e Instagram, do celular ao ar. Roda
-inteiramente local: nenhum arquivo de mídia sai da máquina.
+Edição de vídeo de violão para YouTube e Instagram, do celular ao ar: o vídeo
+bruto entra na `inbox`, e saem o master tratado, o vertical, as legendas, as
+artes e o upload no YouTube. Roda inteiramente local: nenhum arquivo de mídia
+sai da máquina.
+
+Hoje é ferramenta de uso próprio (canal de música do Pablo), não um serviço.
+O repositório se chamava `refinaria-video` (e, antes, `refinaria-musical`) até
+01/12/2026; o GitHub redireciona os nomes antigos. A pasta local continua sendo
+`~/video`, e é ela que os comandos abaixo assumem.
 
 O repositório versiona a receita — scripts, tokens de identidade visual e o
 registro das decisões. Mídia, modelos e credenciais ficam de fora.
@@ -64,7 +71,7 @@ O Instagram é manual de propósito: não há API que resolva o que interessa l�
 ```bash
 sudo apt install ffmpeg mpv fonts-inter xfonts-scalable fonts-ebgaramond-extra
 
-git clone https://github.com/kithara-tech/refinaria-video.git ~/video && cd ~/video
+git clone https://github.com/kithara-tech/pipeline-video-musica.git ~/video && cd ~/video
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
